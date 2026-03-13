@@ -13,6 +13,7 @@ source "/Users/cfaria/.sdkman/bin/sdkman-init.sh"
 
 # Development Environment
 brew install --cask docker
+brew install --cask superset
 
 # Work Chat
 brew install --cask slack

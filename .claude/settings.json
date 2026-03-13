@@ -100,5 +100,6 @@
       "mcp__notion__remove*"
     ]
   },
-  "alwaysThinkingEnabled": true
+  "alwaysThinkingEnabled": true,
+  "voiceEnabled": true
 }
