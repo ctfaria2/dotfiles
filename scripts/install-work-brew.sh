@@ -30,12 +30,13 @@ brew install gh
 
 # Install Node.js
 brew install n
-n install 22
+n install 24
 brew install pnpm
 
 # Agentic coding
 brew install --cask claude-code
 brew install --cask codex
+brew install --cask jhlee0409/tap/claude-code-history-viewer
 
 # JVM Tools
-brew install gradle
+

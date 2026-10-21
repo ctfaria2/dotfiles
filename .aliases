@@ -24,6 +24,14 @@ alias gintegration='./gradlew integrationTest --tests '
 alias gapi-all='./gradlew backend:apiTest'
 alias gapi='./gradlew backend:apiTest --tests '
 
+sailog() {
+  if [ -z "$1" ]; then
+    echo "Usage: sailog <ticket>"
+    return 1
+  fi
+  cat "/Users/cfaria/development/_orchestrator_worktrees/core-backend/$1/.symphony-agent.log"
+}
+
 # ---------------------------------
 # Node
 # ---------------------------------

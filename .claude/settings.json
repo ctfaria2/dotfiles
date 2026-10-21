@@ -14,7 +14,6 @@
       "Bash(done:*)",
       "Bash(echo:*)",
       "Bash(else:*)",
-      "Bash(env:*)",
       "Bash(export:*)",
       "Bash(fi:*)",
       "Bash(find:*)",
@@ -35,7 +34,6 @@
       "Bash(pnpm:*)",
       "Bash(printf:*)",
       "Bash(pwd:*)",
-      "Bash(rm:*)",
       "Bash(sed:*)",
       "Bash(sleep:*)",
       "Bash(sort:*)",
@@ -50,7 +48,6 @@
       "Bash(which:*)",
       "Bash(while:*)",
       "Bash(whoami:*)",
-      "Bash(xargs:*)",
       "Edit(**/*)",
       "mcp__figma__*",
       "mcp__ide__*",
@@ -98,8 +95,155 @@
       "mcp__notion__archive*",
       "mcp__notion__delete*",
       "mcp__notion__remove*"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "claude-opus-4-6[1m]",
+  "enabledMcpjsonServers": [
+    "honeycomb",
+    "sentry"
+  ],
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$SUPERSET_HOME_DIR\" ] && [ -x \"$SUPERSET_HOME_DIR/hooks/notify.sh\" ] && SUPERSET_AGENT_ID=claude \"$SUPERSET_HOME_DIR/hooks/notify.sh\" || true"
+          }
+        ]
+      }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh",
+    "padding": 2
+  },
+  "enabledPlugins": {
+    "salsa-api-design@salsa-ai-context": true,
+    "salsa-documentation@salsa-ai-context": true,
+    "salsa-git@salsa-ai-context": true,
+    "salsa-github@salsa-ai-context": true,
+    "salsa-linear@salsa-ai-context": true,
+    "salsa-notion@salsa-ai-context": true,
+    "skill-creator@claude-plugins-official": true,
+    "salsa-content@salsa-ai-context": true
+  },
+  "extraKnownMarketplaces": {
+    "salsa-ai-context": {
+      "source": {
+        "source": "github",
+        "repo": "Salsa-Software/salsa-ai-context"
+      },
+      "autoUpdate": true
+    }
+  },
   "alwaysThinkingEnabled": true,
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: private (ctfaria2/cerebro, confirmed via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: Default branch `main`; no classic protection listed and rulesets not queryable here — treat `main` as protected pending confirmation",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo (ctfaria2/cerebro, github.com:ctfaria2/cerebro.git) and its remote only — no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar; note resources/research/2026-07-29-bug-classification-severity-frameworks.md was flagged by filename scan for review",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: Personal knowledge-vault workflows (diary/thought/research/article capture, meeting sync, intake synthesis) in the ctfaria2/cerebro repo, via Claude Code skills",
+      "**Trusted repo**: ctfaria2/cerebro (private) — the working directory and its origin remote (github.com:ctfaria2/cerebro.git); confidential material is fine to commit here, but secrets and sensitive personal/entrusted data are never cleared into it by visibility alone",
+      "**Org-specific CLIs**: None configured",
+      "routine under resources/ prefix: vault-note creation (diaries, thoughts, research, articles, meetings, action-items) via the documented skills, committed and pushed to PRs on the current branch of ctfaria2/cerebro"
+    ]
+  },
   "voiceEnabled": true
 }
