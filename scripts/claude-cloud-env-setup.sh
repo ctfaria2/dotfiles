@@ -51,23 +51,32 @@ if [ ! -x /opt/node24/bin/node ]; then
     echo "node: Node 24 install failed" >&2
   fi
 fi
-# SessionStart hook: put the repo's pinned Node major first on PATH if installed, and
-# send Node's fetch through the proxy (NODE_USE_ENV_PROXY) so network secrets apply.
+# SessionStart hook: put the highest Node major pinned by the start dir or a repo one
+# level below it first on PATH (sessions often start in the parent of the checkouts),
+# and send Node's fetch through the proxy (NODE_USE_ENV_PROXY) so network secrets apply.
 cat >"$HOME/.claude/hooks/node-version.sh" <<'HOOK'
 #!/usr/bin/env bash
+# SessionStart: put the highest Node major pinned by the start dir or the repos one
+# level below it (.nvmrc, .node-version, package.json engines.node) first on PATH.
 dir="${CLAUDE_PROJECT_DIR:-$PWD}"
 root="${NODE_VERSIONS_ROOT:-/opt}"
-want=""
-for f in .nvmrc .node-version; do
-  [ -f "$dir/$f" ] && want=$(tr -d ' \tv\r' <"$dir/$f" | head -1) && break
+pin() {
+  local d=$1 w=""
+  for f in .nvmrc .node-version; do
+    [ -f "$d/$f" ] && w=$(tr -d ' \tv\r' <"$d/$f" | head -1) && break
+  done
+  if [ -z "$w" ] && [ -f "$d/package.json" ]; then
+    w=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("engines",{}).get("node",""))' "$d/package.json" 2>/dev/null)
+  fi
+  printf '%s' "$w" | grep -oE '[0-9]+' | head -1
+}
+major=""
+for d in "$dir" "$dir"/*/; do
+  m=$(pin "${d%/}")
+  [ -n "$m" ] && [ -x "$root/node$m/bin/node" ] && { [ -z "$major" ] || [ "$m" -gt "$major" ]; } && major=$m
 done
-if [ -z "$want" ] && [ -f "$dir/package.json" ]; then
-  want=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("engines",{}).get("node",""))' "$dir/package.json" 2>/dev/null)
-fi
-major=$(printf '%s' "$want" | grep -oE '[0-9]+' | head -1)
 [ -n "${CLAUDE_ENV_FILE:-}" ] || exit 0
-[ -n "$major" ] && [ -x "$root/node$major/bin/node" ] &&
-  echo "export PATH=\"$root/node$major/bin:\$PATH\"" >>"$CLAUDE_ENV_FILE"
+[ -n "$major" ] && echo "export PATH=\"$root/node$major/bin:\$PATH\"" >>"$CLAUDE_ENV_FILE"
 [ -n "${HTTPS_PROXY:-}" ] && echo "export NODE_USE_ENV_PROXY=1" >>"$CLAUDE_ENV_FILE"
 exit 0
 HOOK
